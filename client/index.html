@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ZoneBot Ultra</title><link rel="stylesheet" href="styles.css"/>
+</head><body>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">🤖</div><div class="title">ZoneBot Ultra</div></div>
+  <button id="new-chat" class="btn primary">+ New Chat</button>
+  <div class="section">History</div><div id="history" class="history"></div>
+  <div class="spacer"></div><button id="open-settings" class="btn">⚙️ Settings</button>
+</aside>
+<main class="main">
+  <header class="topbar"><div id="user-info">👤 Guest</div>
+    <div class="actions"><button id="login-btn" class="btn small">Login</button>
+      <button id="logout-btn" class="btn small" style="display:none;">Logout</button></div>
+  </header>
+  <div class="tabs">
+    <button class="tab active" data-tab="chat">Chat</button>
+    <button class="tab" data-tab="images">Images</button>
+    <button class="tab" data-tab="presentations">Presentations</button>
+  </div>
+  <section id="tab-chat" class="tabview active">
+    <div id="chat-box" class="chat-box"></div>
+    <div class="composer"><input id="chat-input" type="text" placeholder="Ask anything…"/>
+      <button id="send-btn" class="btn primary">Send</button></div>
+  </section>
+  <section id="tab-images" class="tabview">
+    <div class="composer"><input id="img-input" type="text" placeholder="Describe the image…"/>
+      <button id="image-btn" class="btn">Generate</button></div>
+    <div id="img-result" class="media-grid"></div>
+  </section>
+  <section id="tab-presentations" class="tabview">
+    <div class="composer"><input id="ppt-topic" type="text" placeholder="Topic (e.g., Volcanoes)"/>
+      <input id="ppt-slides" type="number" min="1" max="20" value="6"/>
+      <button id="ppt-btn" class="btn">Create PDF</button></div>
+    <div id="ppt-result" class="media-grid"></div>
+  </section>
+</main>
+<dialog id="settings-modal"><form method="dialog" class="modal">
+  <h3>Settings</h3><label>API Base URL</label>
+  <input id="api-base" type="text" placeholder="https://zonebot-ultra.onrender.com"/>
+  <div class="row right"><button class="btn" value="cancel">Cancel</button>
+    <button id="save-settings" class="btn primary" value="default">Save</button></div>
+</form></dialog>
+<script src="script.js"></script></body></html>
